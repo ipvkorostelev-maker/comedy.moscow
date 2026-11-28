@@ -57,7 +57,8 @@ async function loadEnrichedEvents(): Promise<Event[]> {
   })
 }
 
-export async function getAllEvents(): Promise<Event[]> {
+export async function getAllEvents({ includeTours = false }: { includeTours?: boolean } = {}): Promise<Event[]> {
+  if (includeTours) return (await loadEnrichedEvents()).filter(isUpcoming)
   const avail = await isAvailable()
   const [events, tours] = await Promise.all([
     loadEnrichedEvents(),

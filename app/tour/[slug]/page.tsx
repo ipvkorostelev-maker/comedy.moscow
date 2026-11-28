@@ -20,8 +20,8 @@ function pluralCities(n: number): string {
   return `${n} ${forms[pluralForm(n)]}`
 }
 
-function cmEventSlug(showTitle: string, id: string): string {
-  const base = toSlug(showTitle)
+function cmEventSlug(showTitle: string, id: string, slug?: string): string {
+  const base = slug || toSlug(showTitle, '')
   return base ? `${base}-${id}` : id
 }
 
@@ -142,7 +142,7 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
 
       // Link: comedy.moscow event page if smeshno, else womanstandup
       const href = isSmeshno
-        ? `/events/${cmEventSlug(c.showTitle ?? '', c.id)}`
+        ? `/events/${cmEventSlug(c.showTitle ?? '', c.id, c.slug)}`
         : (() => {
             const wsBase = c.slug || toSlug(c.showTitle ?? '')
             const wsSlug = wsBase ? `${wsBase}-${c.id}` : c.id

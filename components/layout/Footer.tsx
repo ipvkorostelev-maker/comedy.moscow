@@ -36,7 +36,7 @@ export default function Footer() {
             <p className="text-[10px] text-muted uppercase tracking-[0.15em] mb-1">Разделы</p>
             <Link href="/" className="text-sm text-muted hover:text-cream transition-colors">Главная</Link>
             <Link href="/events" className="text-sm text-muted hover:text-cream transition-colors">События</Link>
-            <a href="/#tours" className="text-sm text-muted hover:text-cream transition-colors">Гастроли</a>
+            <Link href="/tours" className="text-sm text-muted hover:text-cream transition-colors">Гастроли</Link>
             <Link href="/artists" className="text-sm text-muted hover:text-cream transition-colors">Артисты</Link>
             <Link href="/contacts" className="text-sm text-muted hover:text-cream transition-colors">Контакты</Link>
           </nav>

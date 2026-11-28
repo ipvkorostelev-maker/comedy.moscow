@@ -21,7 +21,7 @@ export async function GET(request: Request) {
     })
   }
 
-  const events = await getAllEvents()
+  const events = await getAllEvents({ includeTours: true })
 
   const results: SearchResult[] = events
     .filter((e) => {

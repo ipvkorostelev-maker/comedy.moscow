@@ -12,7 +12,7 @@ import type { CityInfo } from '@/lib/data'
 const LINKS = [
   { href: '/', label: 'Главная', exact: true },
   { href: '/events', label: 'Афиша' },
-  { href: '/#tours', label: 'Гастроли', hash: true },
+  { href: '/tours', label: 'Гастроли' },
   { href: '/artists', label: 'Артисты' },
   { href: '/corporate', label: 'Корпоратив' },
   { href: '/contacts', label: 'Контакты' },
@@ -85,9 +85,8 @@ export default function Nav({ cities }: NavProps) {
           {/* Desktop: nav links + city selector + search */}
           <div className="hidden xl:flex items-center gap-0.5">
             <nav className="flex items-center" aria-label="Основное меню">
-              {LINKS.map(({ href, label, hash, exact }) => {
-                const active = exact ? pathname === href : hash ? false : pathname.startsWith(href)
-                if (hash) return <a key={href} href={href} className={linkCls(active)}>{label}</a>
+              {LINKS.map(({ href, label, exact }) => {
+                const active = exact ? pathname === href : pathname.startsWith(href)
                 return (
                   <Link key={href} href={href} className={linkCls(active)}>
                     {label}
@@ -159,19 +158,12 @@ export default function Nav({ cities }: NavProps) {
             Поиск
           </button>
 
-          {LINKS.map(({ href, label, hash, exact }) => {
-            const active = exact ? pathname === href : hash ? false : pathname.startsWith(href)
+          {LINKS.map(({ href, label, exact }) => {
+            const active = exact ? pathname === href : pathname.startsWith(href)
             const cls = cn(
               'w-64 py-3.5 text-center text-base font-medium rounded-xl transition-colors duration-200',
               active ? 'text-cream bg-white/[0.06]' : 'text-cream/60 hover:text-cream/90 hover:bg-white/[0.04]'
             )
-            if (hash) {
-              return (
-                <a key={href} href={href} onClick={() => setMenuOpen(false)} className={cls}>
-                  {label}
-                </a>
-              )
-            }
             return (
               <Link key={href} href={href} onClick={() => setMenuOpen(false)} className={cls}>
                 {label}

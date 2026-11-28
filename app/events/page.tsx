@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function EventsPage({ searchParams }: Props) {
-  const events = await getAllEvents()
+  const events = await getAllEvents({ includeTours: true })
   const dateFilter = searchParams.date ?? null
   const filtered = dateFilter
     ? events.filter((e) => e.date === dateFilter)
