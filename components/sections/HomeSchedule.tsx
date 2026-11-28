@@ -99,7 +99,7 @@ export default function HomeSchedule({ events, today }: { events: Event[]; today
 export function HomeEventCard({ event, priority = false }: { event: Event; priority?: boolean }) {
   const price = minEventPrice(event)
   return (
-    <Link href={`/events/${event.slug}`} className="group flex gap-4 sm:flex-col sm:gap-0 border-b border-white/10 pb-5 sm:border-0 sm:pb-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red rounded-lg">
+    <Link href={`/events/${event.slug}`} className="group flex gap-4 sm:flex-col sm:gap-0 rounded-xl border border-white/[0.12] p-3 transition-colors duration-200 hover:border-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red">
       <div className="relative shrink-0 w-[112px] h-[92px] sm:w-full sm:h-auto sm:aspect-[3/2] overflow-hidden rounded-lg bg-surface">
         {event.image && <Image src={event.image} alt={event.title} fill priority={priority} sizes="(max-width: 639px) 112px, (max-width: 1023px) 50vw, 25vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />}
       </div>

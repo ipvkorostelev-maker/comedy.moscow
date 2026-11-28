@@ -40,7 +40,7 @@ function TourCard({ tour }: { tour: EnrichedTour }) {
     <Link
       href={`/tour/${tour.slug}`}
       aria-label={tour.title}
-      className="group flex flex-col h-full w-[62vw] max-w-[280px] md:w-full md:max-w-none shrink-0 snap-start transition-transform duration-200 hover:-translate-y-0.5"
+      className="group flex flex-col h-full w-[62vw] max-w-[280px] md:w-full md:max-w-none shrink-0 snap-start rounded-xl border border-white/[0.12] p-3 transition-[transform,border-color] duration-200 hover:border-white/25 hover:-translate-y-0.5"
     >
       {/* Вертикальный постер — изображение целиком, без подписей поверх */}
       <div className="relative aspect-[3/4] overflow-hidden rounded-lg img-loading-container mb-3 bg-surface-2">

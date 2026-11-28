@@ -12,7 +12,7 @@ export default function ArtistCard({ artist }: ArtistCardProps) {
     <Link
       href={`/artists/${artist.slug}`}
       aria-label={artist.name}
-      className="group flex flex-col h-full w-full"
+      className="group flex flex-col h-full w-full rounded-xl border border-white/[0.12] p-3 transition-colors duration-200 hover:border-white/25"
     >
       <div className="relative aspect-[3/4] overflow-hidden rounded-lg img-loading-container mb-3">
         {artist.photo ? (

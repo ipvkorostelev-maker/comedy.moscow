@@ -18,7 +18,7 @@ export default function EventCard({ event, landscape = false }: EventCardProps) 
     <Link
       href={`/events/${event.slug}`}
       aria-label={event.title}
-      className="group flex flex-col h-full w-full transition-transform duration-200 hover:-translate-y-0.5"
+      className="group flex flex-col h-full w-full rounded-xl border border-white/[0.12] p-3 transition-[transform,border-color] duration-200 hover:border-white/25 hover:-translate-y-0.5"
     >
       {/* Image */}
       <div className={cn(
