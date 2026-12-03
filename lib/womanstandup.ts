@@ -25,7 +25,7 @@ function mapConcertToEvent(c: any): Event {
   const slug = baseSlug ? `${baseSlug}-${c.id}` : String(c.id)
   // Priority: smeshno-specific → per-event image → hero (often generic show banner) → horizontal
   const image = assetUrl(c.smeshnoSliderImage || c.image || c.heroImage || c.imageHorizontal || '')
-  const gallery = (c.gallery ?? []).map((g: string) => assetUrl(g)).filter(Boolean)
+  const gallery = (Array.isArray(c.gallery) ? c.gallery : []).filter((g: unknown): g is string => typeof g === 'string' && Boolean(g.trim())).slice(0, 6).map((g: string) => assetUrl(g.trim()))
   const price = parseInt(c.price, 10) || 0
 
   return {

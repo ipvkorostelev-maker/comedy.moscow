@@ -1,7 +1,8 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useRef, useId } from 'react'
 import Image from 'next/image'
+import { galleryRows } from '@/lib/galleryLayout'
 
 interface GalleryLightboxProps {
   images: string[]
@@ -9,126 +10,121 @@ interface GalleryLightboxProps {
 }
 
 export default function GalleryLightbox({ images, title }: GalleryLightboxProps) {
+  const photos = images.filter(src => typeof src === 'string' && src.trim()).slice(0, 6)
   const [selected, setSelected] = useState<number | null>(null)
-
-  const close = useCallback(() => setSelected(null), [])
-
-  const prev = useCallback(() => {
-    setSelected((i) => (i === null ? null : (i - 1 + images.length) % images.length))
-  }, [images.length])
-
-  const next = useCallback(() => {
-    setSelected((i) => (i === null ? null : (i + 1) % images.length))
-  }, [images.length])
+  const [dimensions, setDimensions] = useState<Record<string, number>>({})
+  const [width, setWidth] = useState(1000)
+  const [inView, setInView] = useState(false)
+  const gallery = useRef<HTMLDivElement>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const titleId = useId()
+  const isOpen = selected !== null
+  const ratios = photos.map(src => dimensions[src] || 4 / 3)
+  const rows = galleryRows(ratios, width)
 
   useEffect(() => {
-    if (selected === null) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close()
-      if (e.key === 'ArrowLeft') prev()
-      if (e.key === 'ArrowRight') next()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [selected, close, prev, next])
+    const element = gallery.current
+    if (!element) return
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width > 0) setWidth(entry.contentRect.width)
+    })
+    observer.observe(element)
+    // Load the whole small set together as it approaches the viewport, so row
+    // balancing does not depend on photos still waiting below the fold.
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setInView(true)
+        visibility.disconnect()
+      }
+    }, { rootMargin: '300px' })
+    visibility.observe(element)
+    return () => { observer.disconnect(); visibility.disconnect() }
+  }, [photos.length])
 
-  // Prevent body scroll when open — depend only on open/closed state, not which image is selected
-  const isOpen = selected !== null
   useEffect(() => {
     if (!isOpen) return
+    const element = dialog.current
+    if (!element) return
+    element.showModal()
+    const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = '' }
+    return () => {
+      element.close()
+      document.body.style.overflow = previousOverflow
+    }
   }, [isOpen])
+
+  function move(step: number) {
+    setSelected(index => index === null ? null : (index + step + photos.length) % photos.length)
+  }
+
+  if (!photos.length) return null
 
   return (
     <>
-      <div className="grid grid-cols-[2fr_1fr_1fr] grid-rows-[200px_200px] gap-2.5 rounded-2xl overflow-hidden">
-        {images.slice(0, 5).map((img, i) => (
-          <button
-            key={i}
-            className={`relative overflow-hidden group cursor-pointer ${i === 0 ? 'row-span-2' : ''}`}
+      <div ref={gallery} className="flex flex-col gap-1 overflow-hidden rounded-xl" data-event-gallery>
+        {rows.map((row, rowIndex) => <div key={rowIndex} className="flex gap-1" data-gallery-row>
+          {row.map(i => <button
+            key={`${photos[i]}-${i}`}
+            type="button"
+            className="relative min-w-0 overflow-hidden group cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+            style={{
+              flex: `${ratios[i]} 1 0%`,
+              aspectRatio: ratios[i],
+              // Keep a lone portrait compact rather than stretching it to page width.
+              maxWidth: photos.length === 1 ? `${520 * ratios[i]}px` : undefined,
+            }}
             onClick={() => setSelected(i)}
-            aria-label={`Открыть фото ${i + 1}`}
+            aria-label={`Открыть фото ${i + 1} из ${photos.length}`}
+            aria-haspopup="dialog"
           >
             <Image
-              src={img}
+              src={photos[i]}
               alt={`${title} — фото ${i + 1}`}
               fill
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.06]"
-              sizes="(max-width: 768px) 50vw, 33vw"
+              loading={inView ? 'eager' : 'lazy'}
+              className="object-contain transition-[filter] duration-300 motion-safe:group-hover:brightness-110"
+              sizes={photos.length === 1 ? '(max-width: 1200px) 100vw, 1200px' : '(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 600px'}
+              onLoad={event => {
+                const image = event.currentTarget
+                if (!image.naturalWidth || !image.naturalHeight) return
+                const ratio = image.naturalWidth / image.naturalHeight
+                setDimensions(previous => previous[photos[i]] === ratio ? previous : { ...previous, [photos[i]]: ratio })
+              }}
             />
-            <div className="absolute inset-0 bg-bg/0 group-hover:bg-bg/25 transition-all duration-300" />
-          </button>
-        ))}
+          </button>)}
+        </div>)}
       </div>
 
       {selected !== null && (
-        <div
-          className="fixed inset-0 z-50 bg-bg/96 backdrop-blur-xl flex items-center justify-center"
-          onClick={close}
+        <dialog
+          ref={dialog}
+          aria-labelledby={titleId}
+          className="fixed inset-0 m-auto h-[100dvh] max-h-none w-screen max-w-none border-0 bg-bg/95 p-0 text-cream backdrop:bg-black/80"
+          onClose={() => setSelected(null)}
+          onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}
+          onKeyDown={event => {
+            if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1) }
+            if (event.key === 'ArrowRight') { event.preventDefault(); move(1) }
+          }}
         >
-          {/* Close */}
+          <h2 id={titleId} className="sr-only">{title} — фотогалерея</h2>
           <button
-            className="absolute top-4 right-4 z-10 text-cream/70 hover:text-cream text-sm px-4 py-2 bg-surface border border-border rounded-lg transition-colors cursor-pointer"
-            onClick={close}
+            type="button"
+            autoFocus
+            className="absolute top-4 right-4 z-10 min-h-11 rounded-lg border border-border bg-surface px-4 text-sm text-cream"
+            onClick={() => dialog.current?.close()}
             aria-label="Закрыть галерею"
-          >
-            Закрыть ✕
-          </button>
-
-          {/* Prev */}
-          {images.length > 1 && (
-            <button
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center bg-surface border border-border rounded-full text-cream hover:border-muted transition-colors cursor-pointer"
-              onClick={(e) => { e.stopPropagation(); prev() }}
-              aria-label="Предыдущее фото"
-            >
-              ←
-            </button>
-          )}
-
-          {/* Image */}
-          <div
-            className="relative w-full max-w-4xl mx-16 aspect-video"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Image
-              src={images[selected]}
-              alt={`${title} — фото ${selected + 1}`}
-              fill
-              className="object-contain"
-              sizes="(max-width: 1024px) 100vw, 80vw"
-              priority
-            />
+          >Закрыть ✕</button>
+          <div className="pointer-events-none absolute inset-x-2 top-20 bottom-20 sm:inset-x-16">
+            <Image src={photos[selected]} alt={`${title} — фото ${selected + 1}`} fill className="object-contain" sizes="100vw" priority />
           </div>
-
-          {/* Next */}
-          {images.length > 1 && (
-            <button
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center bg-surface border border-border rounded-full text-cream hover:border-muted transition-colors cursor-pointer"
-              onClick={(e) => { e.stopPropagation(); next() }}
-              aria-label="Следующее фото"
-            >
-              →
-            </button>
-          )}
-
-          {/* Dots */}
-          {images.length > 1 && (
-            <div className="absolute bottom-6 flex gap-2">
-              {images.slice(0, 5).map((_, i) => (
-                <button
-                  key={i}
-                  onClick={(e) => { e.stopPropagation(); setSelected(i) }}
-                  className={`rounded-full transition-all duration-200 cursor-pointer ${
-                    i === selected ? 'w-5 h-2 bg-cream' : 'w-2 h-2 bg-cream/30 hover:bg-cream/60'
-                  }`}
-                  aria-label={`Фото ${i + 1}`}
-                />
-              ))}
-            </div>
-          )}
-        </div>
+          {photos.length > 1 && <>
+            <button type="button" className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-cream" onClick={() => move(-1)} aria-label="Предыдущее фото">←</button>
+            <button type="button" className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-cream" onClick={() => move(1)} aria-label="Следующее фото">→</button>
+          </>}
+          <p className="pointer-events-none absolute bottom-6 left-0 right-0 text-center text-sm text-cream/70" role="status" aria-live="polite">{selected + 1} / {photos.length}</p>
+        </dialog>
       )}
     </>
   )

@@ -421,7 +421,7 @@ export default async function EventPage({ params }: { params: { slug: string } }
             <details><summary>Какие документы взять с собой?<span>+</span></summary><p>Возьмите билет и документ, удостоверяющий личность. Возрастное ограничение{event.ageRestriction ? ` — ${event.ageRestriction}` : ''} и дополнительные правила указаны в описании мероприятия.</p></details>
             <details><summary>Куда обратиться по вопросу возврата?<span>+</span></summary><p>Обратитесь к оператору, у которого куплен билет. Ссылки на инструкции по возврату находятся внизу сайта. Если нужна помощь, <Link href="/contacts">свяжитесь с нами</Link>.</p></details>
           </section>
-          {event.gallery && event.gallery.length >= 3 && <section className="event-extra"><h2>Фото с прошлых шоу</h2><GalleryLightbox images={event.gallery} title={event.title} /></section>}
+          {event.gallery && event.gallery.length > 0 && <section className="event-extra"><h2>Галерея</h2><GalleryLightbox images={event.gallery} title={event.title} /></section>}
           {event.reviews && event.reviews.length > 0 && <section className="event-extra"><h2>Отзывы зрителей</h2><div className="grid grid-cols-1 md:grid-cols-3 gap-4">{event.reviews.map(review => <ReviewCard key={review.id} review={review} />)}</div></section>}
           {artists.length > 0 && <div className="event-commission"><p>Стендап на вашем мероприятии</p><CommissionButton artistNames={artists.map(a => a.name)} className="min-h-[48px] px-5 py-3" /></div>}
           {similar.length > 0 && <div className="event-extra"><EventRail events={similar} title="Похожие концерты" flush /></div>}
