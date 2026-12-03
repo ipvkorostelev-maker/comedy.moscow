@@ -67,7 +67,7 @@ export default function GalleryLightbox({ images, title }: GalleryLightboxProps)
           {row.map(i => <button
             key={`${photos[i]}-${i}`}
             type="button"
-            className="relative min-w-0 overflow-hidden group cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+            className="relative min-w-0 overflow-hidden border-0 bg-transparent p-0 shadow-none group cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
             style={{
               flex: `${ratios[i]} 1 0%`,
               aspectRatio: ratios[i],
@@ -83,7 +83,7 @@ export default function GalleryLightbox({ images, title }: GalleryLightboxProps)
               alt={`${title} — фото ${i + 1}`}
               fill
               loading={inView ? 'eager' : 'lazy'}
-              className="object-contain transition-[filter] duration-300 motion-safe:group-hover:brightness-110"
+              className="border-0 object-contain transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.03]"
               sizes={photos.length === 1 ? '(max-width: 1200px) 100vw, 1200px' : '(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 600px'}
               onLoad={event => {
                 const image = event.currentTarget
