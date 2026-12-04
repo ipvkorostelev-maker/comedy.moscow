@@ -1,5 +1,5 @@
 import { getAllEvents } from '@/lib/data'
-import { minEventPrice, formatDateShort, BASE } from '@/lib/utils'
+import { minEventPrice, formatDateShort, formatPrice, BASE } from '@/lib/utils'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,7 +14,7 @@ export async function GET() {
     ...events.slice(0, 20).map((e) => {
       const price = minEventPrice(e)
       const venue = e.venueName ?? e.city ?? ''
-      const priceStr = price > 0 ? `от ${price} ₽` : 'бесплатно'
+      const priceStr = price > 0 ? `от ${formatPrice(price, e.currency)}` : 'бесплатно'
       return `- ${e.title} | ${formatDateShort(e.date)} ${e.time} | ${venue} | ${priceStr} | ${BASE}/events/${e.slug}`
     }),
     '',

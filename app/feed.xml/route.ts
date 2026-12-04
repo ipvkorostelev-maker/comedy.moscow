@@ -20,7 +20,8 @@ function feedName(title: string, date: string, city: string): string {
 
 export async function GET() {
   const now = new Date()
-  const events = await getAllEvents()
+  // These advertising feeds use rubles; foreign prices must not be labelled as RUB.
+  const events = (await getAllEvents()).filter((e) => !e.currency || e.currency === 'RUB')
 
   const offers = events
     .map((e) => {

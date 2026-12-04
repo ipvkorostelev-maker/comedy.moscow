@@ -91,7 +91,7 @@ export default function BigConcertsSlider({ events }: { events: Event[] }) {
                   <h3 className="mb-2 text-xl font-semibold leading-tight text-cream transition-colors group-hover:text-red sm:text-[22px]">{event.title}</h3>
                   <p className="mb-5 text-sm leading-relaxed text-muted">{[event.venueName, event.city].filter(Boolean).join(' · ')}</p>
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-                    {price > 0 && <p className="text-base font-semibold text-cream">от {formatPrice(price)}</p>}
+                    {price > 0 && <p className="text-base font-semibold text-cream">от {formatPrice(price, event.currency)}</p>}
                     <span className="inline-flex min-h-[44px] items-center gap-3 rounded-lg bg-red px-4 text-sm font-semibold text-white transition-colors group-hover:bg-red-hover">Билеты <span aria-hidden="true">↗</span></span>
                   </div>
                 </div>

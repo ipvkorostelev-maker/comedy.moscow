@@ -146,7 +146,7 @@ export default function HeroSlider({ events, selectedDate }: HeroSliderProps) {
           </p>
           {price > 0 && (
             <p className="font-serif font-black text-lg text-cream mb-4">
-              от {formatPrice(price)}
+              от {formatPrice(price, event.currency)}
             </p>
           )}
           <div className="flex flex-col gap-3">
@@ -239,7 +239,7 @@ export default function HeroSlider({ events, selectedDate }: HeroSliderProps) {
             </div>
             {price > 0 && (
               <p className="font-serif font-black text-lg xl:text-xl text-cream mb-6">
-                от {formatPrice(price)}
+                от {formatPrice(price, event.currency)}
               </p>
             )}
             <div className="flex flex-wrap gap-3">

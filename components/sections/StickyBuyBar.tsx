@@ -16,6 +16,6 @@ export default function StickyBuyBar({ event, minPrice }: { event: Event; minPri
   }, [])
   if (!hasEventTickets(event) || !visible) return null
   return <div className="event-sticky-buy" aria-label="Билеты на концерт">
-    <div className="event-sticky-inner"><div className="event-sticky-info"><p>{event.title}</p><small>{formatDateShort(event.date)} · {eventTimes(event).join(' / ')}</small>{minPrice > 0 && <strong>от {formatPrice(minPrice)}</strong>}</div><EventTickets event={event} /></div>
+    <div className="event-sticky-inner"><div className="event-sticky-info"><p>{event.title}</p><small>{formatDateShort(event.date)} · {eventTimes(event).join(' / ')}</small>{minPrice > 0 && <strong>от {formatPrice(minPrice, event.currency)}</strong>}</div><EventTickets event={event} /></div>
   </div>
 }

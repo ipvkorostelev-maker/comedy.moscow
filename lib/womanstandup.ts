@@ -2,6 +2,7 @@ import { promises as fs } from 'fs'
 import path from 'path'
 import { Event, Artist } from './types'
 import { toSlug } from './utils'
+import { normalizeCurrency } from './currency'
 
 const DATA_PATH = process.env.WOMANSTANDUP_DATA_PATH
 const ASSETS_URL = process.env.WOMANSTANDUP_ASSETS_URL ?? ''
@@ -26,7 +27,7 @@ function mapConcertToEvent(c: any): Event {
   // Priority: smeshno-specific → per-event image → hero (often generic show banner) → horizontal
   const image = assetUrl(c.smeshnoSliderImage || c.image || c.heroImage || c.imageHorizontal || '')
   const gallery = (Array.isArray(c.gallery) ? c.gallery : []).filter((g: unknown): g is string => typeof g === 'string' && Boolean(g.trim())).slice(0, 6).map((g: string) => assetUrl(g.trim()))
-  const price = parseInt(c.price, 10) || 0
+  const price = Number(c.price) || 0
 
   return {
     id: c.id,
@@ -44,6 +45,7 @@ function mapConcertToEvent(c: any): Event {
     headlinerId: c.artistIds?.[0] ?? '',
     image,
     gallery,
+    currency: normalizeCurrency(c.currency),
     tickets: {
       standard: { price, available: true },
       premium: { price: price ? Math.round(price * 1.5) : 0, available: false },

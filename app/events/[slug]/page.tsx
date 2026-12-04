@@ -95,7 +95,7 @@ export async function generateMetadata({
   const venue = getVenueById(event.venueId)
   const price = minEventPrice(event)
   const url = `${BASE}/events/${event.slug}`
-  const priceText = !isEventPast(event) && price > 0 ? ` Билеты от ${formatPrice(price)}.` : ''
+  const priceText = !isEventPast(event) && price > 0 ? ` Билеты от ${formatPrice(price, event.currency)}.` : ''
 
   const city = event.city || 'Москва'
   const cityLabel = city === 'Москва' ? 'в Москве' : `, ${city}`
@@ -296,7 +296,7 @@ export default async function EventPage({ params }: { params: { slug: string } }
       '@type': 'Offer',
       name,
       price: tier.price,
-      priceCurrency: 'RUB',
+      priceCurrency: event.currency ?? 'RUB',
       availability: 'https://schema.org/InStock',
       url: offerUrl,
     }))

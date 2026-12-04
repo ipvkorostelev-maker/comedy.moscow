@@ -107,7 +107,7 @@ export function HomeEventCard({ event, priority = false }: { event: Event; prior
         <p className="text-xs sm:text-sm text-cream/75 mb-1.5">{formatDateShort(event.date)} <span className="text-red">· {eventTimes(event).join(' / ')}</span></p>
         <h3 className="text-sm sm:text-lg leading-snug font-semibold text-cream group-hover:text-red transition-colors">{event.title}</h3>
         <p className="mt-1.5 text-xs sm:text-sm text-muted">{event.venueName || event.city}</p>
-        <div className="mt-2 sm:mt-3 flex flex-wrap justify-between items-center gap-2">{price > 0 && <span className="text-sm sm:text-base font-semibold text-cream">от {formatPrice(price)}</span>}<span className="hidden sm:inline text-xs font-medium text-red">Выбрать билеты ↗</span></div>
+        <div className="mt-2 sm:mt-3 flex flex-wrap justify-between items-center gap-2">{price > 0 && <span className="text-sm sm:text-base font-semibold text-cream">от {formatPrice(price, event.currency)}</span>}<span className="hidden sm:inline text-xs font-medium text-red">Выбрать билеты ↗</span></div>
       </div>
     </Link>
   )

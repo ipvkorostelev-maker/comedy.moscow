@@ -26,7 +26,7 @@ export default async function Image({ params }: { params: { slug: string } }) {
   ])
 
   const price = minEventPrice(event)
-  const priceText = price > 0 ? `от ${formatPrice(price)}` : ''
+  const priceText = price > 0 ? `от ${formatPrice(price, event.currency)}` : ''
   const subtitle = [
     formatDateShort(event.date),
     event.city || 'Москва',

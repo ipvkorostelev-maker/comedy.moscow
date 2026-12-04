@@ -16,6 +16,7 @@ export async function GET() {
     venueName: e.venueName ?? null,
     city: e.city ?? null,
     price: minEventPrice(e),
+    currency: e.currency ?? 'RUB',
     tags: e.tags ?? [],
     ageRestriction: e.ageRestriction ?? null,
     duration: e.duration ?? null,

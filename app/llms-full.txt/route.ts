@@ -28,7 +28,7 @@ export async function GET() {
       `- **Город:** ${e.city || 'Москва'}`,
       `- **Длительность:** ${e.duration}`,
       `- **Возраст:** ${e.ageRestriction}`,
-      price > 0 ? `- **Цена:** от ${formatPrice(price)}` : '',
+      price > 0 ? `- **Цена:** от ${formatPrice(price, e.currency)}` : '',
       `- **Билеты:** ${BASE}/events/${e.slug}`,
       `- **Теги:** ${e.tags.join(', ')}`,
       '',

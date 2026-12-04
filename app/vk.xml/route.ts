@@ -7,7 +7,8 @@ export const dynamic = 'force-dynamic'
 
 // VK YML limits: ≤15 000 offers, ≤2 params per offer, ≤50 values each
 export async function GET() {
-  const events = await getAllEvents()
+  // These advertising feeds use rubles; foreign prices must not be labelled as RUB.
+  const events = (await getAllEvents()).filter((e) => !e.currency || e.currency === 'RUB')
 
   // Always include a root category; add per-city subcategories
   const cities = [...new Set(events.map((e) => e.city).filter(Boolean))]

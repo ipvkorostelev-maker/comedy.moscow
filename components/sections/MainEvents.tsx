@@ -100,7 +100,7 @@ function MainEventCard({ event }: { event: Event }) {
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-1">
           {price > 0 ? (
-            <p className="font-oswald font-black text-red text-lg whitespace-nowrap">от {formatPrice(price)}</p>
+            <p className="font-oswald font-black text-red text-lg whitespace-nowrap">от {formatPrice(price, event.currency)}</p>
           ) : (
             <span />
           )}

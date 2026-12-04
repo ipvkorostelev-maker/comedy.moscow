@@ -56,7 +56,7 @@ export default function EventCard({ event, landscape = false }: EventCardProps) 
         )}
         {price > 0 && (
           <p className="font-oswald font-black text-red text-base">
-            от {formatPrice(price)}
+            от {formatPrice(price, event.currency)}
           </p>
         )}
       </div>

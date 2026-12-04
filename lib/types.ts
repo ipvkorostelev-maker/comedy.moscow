@@ -1,3 +1,5 @@
+import type { Currency } from './currency'
+
 export interface Venue {
   id: string
   slug: string
@@ -44,6 +46,7 @@ export interface Event {
     premium: TicketTier
     vip: TicketTier
   }
+  currency?: Currency
   ticketsLeft: number
   totalTickets: number
   rating: number

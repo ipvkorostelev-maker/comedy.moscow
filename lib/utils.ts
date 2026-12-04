@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
+import { CURRENCIES, normalizeCurrency } from './currency'
 
 export const BASE = 'https://comedy.moscow'
 
@@ -42,8 +43,8 @@ export function formatDayOfWeek(dateString: string): string {
   return new Date(dateString).toLocaleDateString('ru-RU', { weekday: 'long' })
 }
 
-export function formatPrice(price: number): string {
-  return new Intl.NumberFormat('ru-RU').format(price) + '\u00a0₽'
+export function formatPrice(price: number, currency?: string): string {
+  return new Intl.NumberFormat('ru-RU').format(price) + '\u00a0' + CURRENCIES[normalizeCurrency(currency)].symbol
 }
 
 /**
