@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { useNavLabel } from '@/components/ui/NavLabelProvider'
 import SearchModal from '@/components/ui/SearchModal'
+import EmotionMark from '@/components/ui/EmotionMark'
 import CitySelector from '@/components/ui/CitySelector'
 import type { CityInfo } from '@/lib/data'
 
@@ -69,18 +70,21 @@ export default function Nav({ cities }: NavProps) {
       >
         <div className="w-full max-w-[1600px] mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Brand */}
-          <Link
-            href={logoHref}
-            className="flex items-baseline gap-2 group flex-shrink-0 min-w-0"
-            aria-label={logoHref === '/' ? 'Главная' : `Афиша — ${brandLabel}`}
-          >
-            <span className="font-serif font-black text-cream text-sm lg:text-[15px] uppercase tracking-[0.04em] group-hover:text-red transition-colors whitespace-nowrap">
-              {brandLabel}
-            </span>
-            <span className="text-[9px] lg:text-[10px] text-cream/30 tracking-[0.1em] hidden sm:inline whitespace-nowrap">
-              comedy.moscow
-            </span>
-          </Link>
+          <div className="mr-2 flex min-w-0 items-center gap-1.5 sm:gap-2">
+            <EmotionMark />
+            <Link
+              href={logoHref}
+              className="flex items-baseline gap-2 group min-w-0"
+              aria-label={logoHref === '/' ? 'Главная' : `Афиша — ${brandLabel}`}
+            >
+              <span className="font-serif font-black text-cream text-[12px] min-[360px]:text-sm lg:text-[15px] uppercase tracking-[0.04em] leading-tight group-hover:text-red transition-colors whitespace-normal sm:whitespace-nowrap">
+                {brandLabel}
+              </span>
+              <span className="text-[9px] lg:text-[10px] text-cream/30 tracking-[0.1em] hidden sm:inline whitespace-nowrap">
+                comedy.moscow
+              </span>
+            </Link>
+          </div>
 
           {/* Desktop: nav links + city selector + search */}
           <div className="hidden xl:flex items-center gap-0.5">
@@ -109,7 +113,7 @@ export default function Nav({ cities }: NavProps) {
           </div>
 
           {/* Mobile: logo already left; city + menu */}
-          <div className="flex xl:hidden items-center gap-1.5">
+          <div className="flex xl:hidden shrink-0 items-center gap-1.5">
             <CitySelector cities={cities} compact />
             <button
               onClick={() => setMenuOpen(v => !v)}
