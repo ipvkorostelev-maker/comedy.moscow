@@ -56,31 +56,14 @@ export default function BuyButton({
   const s = soldOut
     ? { backgroundColor: '#595959', color: '#ffffff', boxShadow: 'none' }
     : variant === 'event'
-    ? { backgroundColor: 'rgb(var(--site-accent))', color: 'rgb(var(--site-bg))', boxShadow: 'none' }
+    ? { backgroundColor: '#FFDF55', color: 'rgb(var(--site-bg))', boxShadow: 'none' }
     : { backgroundColor: 'rgb(var(--site-accent))', color: 'rgb(var(--site-bg))', boxShadow: '0 6px 24px rgb(var(--site-accent) / 0.12)' }
-
-  const arrow = (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-    >
-      <path d="M5 12h14M12 5l7 7-7 7" />
-    </svg>
-  )
 
   if (isYandex) {
     return (
       <div>
         <button type="button" onClick={handleYandex} className={cls} style={s}>
           {label}
-          {arrow}
         </button>
         {!hideProvider && provider && <p className="text-[10px] text-muted text-center mt-1.5">{provider}</p>}
       </div>
@@ -92,7 +75,6 @@ export default function BuyButton({
       <div>
         <a href={ticketUrl} target="_blank" rel="noopener noreferrer" className={cls} style={s} onClick={trackBuyGoal}>
           {label}
-          {arrow}
         </a>
         {!hideProvider && provider && <p className="text-[10px] text-muted text-center mt-1.5">{provider}</p>}
       </div>
@@ -103,7 +85,6 @@ export default function BuyButton({
     <div>
       <span className={`${cls} opacity-50 cursor-default pointer-events-none`} style={s}>
         {label}
-        {arrow}
       </span>
       {!hideProvider && provider && <p className="text-[10px] text-muted text-center mt-1.5">{provider}</p>}
     </div>

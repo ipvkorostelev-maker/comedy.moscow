@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Inter, Montserrat } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import Nav from '@/components/layout/Nav'
@@ -22,6 +22,13 @@ const inter = Inter({
   subsets: ['cyrillic', 'latin'],
   variable: '--font-inter',
   weight: ['300', '400', '500', '600', '700'],
+})
+
+const montserrat = Montserrat({
+  subsets: ['cyrillic', 'latin'],
+  variable: '--font-montserrat',
+  weight: ['600', '700', '800', '900'],
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
@@ -86,9 +93,9 @@ const orgSchema = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const cities = await getCities()
   return (
-    <html lang="ru" className={inter.variable}>
+    <html lang="ru" className={`${inter.variable} ${montserrat.variable}`}>
       <head>
-        <meta name="theme-color" content="#0c0c10" />
+        <meta name="theme-color" content="#00030b" />
         <link rel="preconnect" href="https://s3.intickets.ru" />
         <link rel="preconnect" href="https://images.unsplash.com" />
         <link rel="preconnect" href="https://womanstandup.ru" />

@@ -28,8 +28,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ['var(--font-inter, Arial)', 'Arial', 'system-ui', 'sans-serif'],
-        oswald: ['var(--font-inter, Arial)', 'Arial', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-montserrat, Arial)', 'Arial', 'system-ui', 'sans-serif'],
+        oswald: ['var(--font-montserrat, Arial)', 'Arial', 'system-ui', 'sans-serif'],
         sans: ['var(--font-inter, Arial)', 'system-ui', 'sans-serif'],
       },
       borderRadius: {

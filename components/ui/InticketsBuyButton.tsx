@@ -6,6 +6,7 @@ import { trackGoal } from '@/lib/analytics'
 interface InticketsBuyButtonProps {
   url: string
   className?: string
+  variant?: 'default' | 'event'
   label?: string
   subtitle?: string
   /** Скрыть подпись билетного оператора под кнопкой */
@@ -13,7 +14,7 @@ interface InticketsBuyButtonProps {
   hideProvider?: boolean
 }
 
-export default function InticketsBuyButton({ url, className = '', label = 'Купить билет →', subtitle, hideProvider = false, soldOut = false }: InticketsBuyButtonProps) {
+export default function InticketsBuyButton({ url, className = '', variant = 'default', label = 'Купить билет', subtitle, hideProvider = false, soldOut = false }: InticketsBuyButtonProps) {
   const provider = subtitle ?? getTicketProvider(url)
 
   return (
@@ -24,7 +25,7 @@ export default function InticketsBuyButton({ url, className = '', label = 'Ку�
         rel="noopener noreferrer"
         onClick={() => trackGoal(108210320, 'buy_ticket_click')}
         className={`inline-flex items-center justify-center text-white text-sm font-bold px-7 py-3.5 rounded-xl transition-all hover:brightness-110 active:scale-95 ${className}`}
-        style={soldOut ? { backgroundColor: '#595959', color: '#ffffff', boxShadow: 'none' } : { backgroundColor: 'rgb(var(--site-accent))', color: 'rgb(var(--site-bg))', boxShadow: '0 4px 14px rgb(var(--site-accent) / 0.12)' }}
+        style={soldOut ? { backgroundColor: '#595959', color: '#ffffff', boxShadow: 'none' } : { backgroundColor: variant === 'event' ? '#FFDF55' : 'rgb(var(--site-accent))', color: 'rgb(var(--site-bg))', boxShadow: '0 4px 14px rgb(var(--site-accent) / 0.12)' }}
       >
         {label}
       </a>

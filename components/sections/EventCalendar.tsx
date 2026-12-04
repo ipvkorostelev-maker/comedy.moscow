@@ -16,9 +16,8 @@ function buildDays(): Day[] {
   const moscowDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
   const today = new Date(`${moscowDay}T00:00:00Z`)
 
-  // Start 1 day before today, show 120 days
+  // Start today in Moscow, show 120 days
   const start = new Date(today)
-  start.setUTCDate(start.getUTCDate() - 1)
 
 
   for (let i = 0; i < 120; i++) {
@@ -30,7 +29,7 @@ function buildDays(): Day[] {
     const dd = String(d.getUTCDate()).padStart(2, '0')
     const dateStr = `${yyyy}-${mm}-${dd}`
 
-    const label = i === 0 ? '' : i === 1 ? 'Сегодня' : i === 2 ? 'Завтра' : DAY_SHORT[d.getUTCDay()]
+    const label = i === 0 ? 'Сегодня' : i === 1 ? 'Завтра' : DAY_SHORT[d.getUTCDay()]
 
     days.push({ date: dateStr, d: d.getUTCDate(), label })
   }
@@ -49,7 +48,7 @@ export default function EventCalendar({ eventDates, selected, onSelect }: Props)
   const days = useMemo(() => buildDays(), [])
   const scrollRef = useRef<HTMLDivElement>(null)
   const todayRef = useRef<HTMLButtonElement>(null)
-  const [visibleMonth, setVisibleMonth] = useState((days[1]?.date ?? '').slice(0, 7))
+  const [visibleMonth, setVisibleMonth] = useState((days[0]?.date ?? '').slice(0, 7))
   const [direction, setDirection] = useState(1)
 
   useEffect(() => {
@@ -84,8 +83,8 @@ export default function EventCalendar({ eventDates, selected, onSelect }: Props)
     }
   }, [])
 
-  // days[1] is always today (buildDays starts 1 day before today)
-  const todayStr = days[1]?.date ?? ''
+  // days[0] is today in Moscow
+  const todayStr = days[0]?.date ?? ''
 
   const [year, month] = visibleMonth.split('-')
 

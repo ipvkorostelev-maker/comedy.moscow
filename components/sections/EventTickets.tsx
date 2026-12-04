@@ -38,7 +38,7 @@ export default function EventTickets({ event, showPromo = false }: { event: Even
   return <div className="event-ticket-actions">
     {showPromo && event.promoCode?.trim() && <PromoCode key={event.promoCode} code={event.promoCode.trim()} text={event.promoText} instructionImage={event.promoInstructionImage} />}
     {buttons.map((b, i) => b.intickets
-      ? <InticketsBuyButton key={i} url={b.ticketUrl!} soldOut={b.soldOut} label={label(b.time, !!b.soldOut)} className="event-buy" hideProvider={i !== providerIndex} />
+      ? <InticketsBuyButton variant="event" key={i} url={b.ticketUrl!} soldOut={b.soldOut} label={label(b.time, !!b.soldOut)} className="event-buy" hideProvider={i !== providerIndex} />
       : <BuyButton key={i} ticketType={b.ticketType} ticketUrl={b.ticketUrl} yandexWidgetId={b.yandexWidgetId} variant="event" soldOut={b.soldOut} label={label(b.time, !!b.soldOut)} className="event-buy" hideProvider={i !== providerIndex} />
     )}
   </div>

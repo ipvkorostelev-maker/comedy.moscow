@@ -15,7 +15,7 @@ export default function EventRail({ events, title = 'Ближайшие конц
 
   return (
     <section>
-      <div className={cn('flex items-end justify-between mb-4', !flush && 'px-6 lg:px-12')}>
+      <div className={cn('flex flex-wrap items-end justify-between gap-3 mb-4', !flush && 'px-6 lg:px-12')}>
         <h2 className="font-serif font-black text-cream uppercase text-xl lg:text-2xl">{title}</h2>
         <Link
           href="/events"
@@ -29,9 +29,9 @@ export default function EventRail({ events, title = 'Ближайшие конц
           {events.map((event) => (
             <div
               key={event.id}
-              className="shrink-0 snap-start w-[62vw] sm:w-[38vw] md:w-[26vw] lg:w-[19%] xl:w-[16.5%]"
+              className="shrink-0 snap-start w-full sm:w-[calc((100%-16px)/2)] lg:w-[calc((100%-32px)/3)] xl:w-[calc((100%-48px)/4)]"
             >
-              <EventCard event={event} />
+              <EventCard event={event} landscape />
             </div>
           ))}
         </div>
