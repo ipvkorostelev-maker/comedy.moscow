@@ -224,14 +224,14 @@ export default async function ArtistPage({ params }: { params: { slug: string } 
                             href={show.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="shrink-0 px-6 py-2.5 rounded-full text-[11px] font-bold tracking-widest uppercase text-white bg-red hover:brightness-110 shadow-red-sm transition-all duration-150"
+                            className="shrink-0 px-6 py-2.5 rounded-full text-[11px] font-bold tracking-widest uppercase text-bg bg-red hover:brightness-110 shadow-red-sm transition-all duration-150"
                           >
                             Купить билет
                           </a>
                         ) : (
                           <Link
                             href={show.href}
-                            className="shrink-0 px-6 py-2.5 rounded-full text-[11px] font-bold tracking-widest uppercase text-white bg-red hover:brightness-110 shadow-red-sm transition-all duration-150"
+                            className="shrink-0 px-6 py-2.5 rounded-full text-[11px] font-bold tracking-widest uppercase text-bg bg-red hover:brightness-110 shadow-red-sm transition-all duration-150"
                           >
                             Купить билет
                           </Link>

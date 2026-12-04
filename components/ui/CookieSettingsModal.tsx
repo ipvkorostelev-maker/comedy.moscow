@@ -144,7 +144,7 @@ export default function CookieSettingsModal() {
             <button
               type="button"
               onClick={handleSave}
-              className="min-h-[44px] rounded-lg bg-red px-5 py-2 text-[13px] font-bold text-white shadow-red transition-colors hover:bg-red-hover"
+              className="min-h-[44px] rounded-lg bg-red px-5 py-2 text-[13px] font-bold text-bg shadow-red transition-colors hover:bg-red-hover"
             >
               Сохранить настройки
             </button>

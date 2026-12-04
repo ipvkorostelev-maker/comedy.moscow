@@ -13,7 +13,7 @@ export default function NotFound() {
       <div className="flex gap-3">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 bg-red hover:bg-red-hover text-white text-sm font-bold px-6 py-3 rounded-xl transition-all"
+          className="inline-flex items-center gap-2 bg-red hover:bg-red-hover text-bg text-sm font-bold px-6 py-3 rounded-xl transition-all"
         >
           На главную
         </Link>

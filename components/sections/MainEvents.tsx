@@ -19,7 +19,7 @@ export default function MainEvents({ events }: MainEventsProps) {
         {/* Тёплое свечение блока */}
         <div
           className="pointer-events-none absolute -top-28 -right-16 h-[340px] w-[520px] rounded-full blur-[110px] opacity-60"
-          style={{ background: 'rgba(255,77,0,0.16)' }}
+          style={{ background: 'rgb(var(--site-accent) / 0.16)' }}
           aria-hidden
         />
         <div
@@ -60,7 +60,7 @@ function MainEventCard({ event }: { event: Event }) {
     <Link
       href={`/events/${event.slug}`}
       aria-label={event.title}
-      className="group flex flex-col h-full overflow-hidden rounded-xl border border-white/10 bg-surface-elevated transition-all duration-300 hover:-translate-y-1 hover:border-red/60 hover:shadow-[0_20px_50px_-16px_rgba(0,0,0,0.9),0_10px_30px_-12px_rgba(255,77,0,0.35)]"
+      className="group flex flex-col h-full overflow-hidden rounded-xl border border-white/10 bg-surface-elevated transition-all duration-300 hover:-translate-y-1 hover:border-red/60 hover:shadow-[0_20px_50px_-16px_rgba(0,0,0,0.9),0_10px_30px_-12px_rgb(var(--site-accent)/0.12)]"
     >
       {/* Изображение 3:2 — как в «Расписании» */}
       <div className="relative aspect-[3/2] overflow-hidden img-loading-container">
@@ -83,7 +83,7 @@ function MainEventCard({ event }: { event: Event }) {
         </h3>
 
         <div className="flex items-center gap-2 mb-2.5">
-          <span className="inline-flex items-center whitespace-nowrap rounded-md bg-red px-2.5 py-1.5 font-oswald font-black text-cream leading-none shadow-red-sm">
+          <span className="inline-flex items-center whitespace-nowrap rounded-md bg-red px-2.5 py-1.5 font-oswald font-black text-bg leading-none shadow-red-sm">
             {times.map((t, i) => (
               <span key={t} className={cn(i > 0 && 'opacity-80', 'text-sm')}>
                 {i > 0 && <span className="opacity-60 mx-1">·</span>}
@@ -104,7 +104,7 @@ function MainEventCard({ event }: { event: Event }) {
           ) : (
             <span />
           )}
-          <span className="inline-flex items-center justify-center min-h-[44px] px-4 bg-red group-hover:bg-red-hover text-white text-sm font-bold rounded-lg shadow-red-sm transition-colors duration-200 whitespace-nowrap">
+          <span className="inline-flex items-center justify-center min-h-[44px] px-4 bg-red group-hover:bg-red-hover text-bg text-sm font-bold rounded-lg shadow-red-sm transition-colors duration-200 whitespace-nowrap">
             Купить билеты
           </span>
         </div>

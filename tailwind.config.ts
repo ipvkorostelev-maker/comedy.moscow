@@ -8,37 +8,37 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: '#0A0A0A',
+        bg: 'rgb(var(--site-bg) / <alpha-value>)',
         surface: {
-          DEFAULT: '#141414',
+          DEFAULT: 'rgb(var(--site-surface) / <alpha-value>)',
           2: 'transparent',
-          elevated: '#1F1F26',
-          hover: '#222228',
+          elevated: 'rgb(var(--site-elevated) / <alpha-value>)',
+          hover: 'rgb(var(--site-hover) / <alpha-value>)',
         },
-        border: '#2A2A33',
+        border: 'rgb(var(--site-border) / <alpha-value>)',
         red: {
-          DEFAULT: '#FF4D00',
-          hover: '#E64500',
+          DEFAULT: 'rgb(var(--site-accent) / <alpha-value>)',
+          hover: 'rgb(var(--site-accent-hover) / <alpha-value>)',
         },
-        gold: '#FFB800',
-        cream: '#FFFFFF',
+        gold: '#E7C8A8',
+        cream: 'rgb(var(--site-text) / <alpha-value>)',
         muted: {
-          DEFAULT: '#A0A0A0',
-          2: '#3A3A3F',
+          DEFAULT: 'rgb(var(--site-muted) / <alpha-value>)',
+          2: '#514A44',
         },
       },
       fontFamily: {
-        serif: ['var(--font-raydis)', 'var(--font-macherie)', 'var(--font-oswald)', 'Impact', 'system-ui', 'sans-serif'],
-        oswald: ['var(--font-oswald)', 'Impact', 'system-ui', 'sans-serif'],
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-inter, Arial)', 'Arial', 'system-ui', 'sans-serif'],
+        oswald: ['var(--font-inter, Arial)', 'Arial', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-inter, Arial)', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         card: '16px',
       },
       boxShadow: {
         'card-hover': '0 8px 32px rgba(0,0,0,0.55)',
-        red: '0 4px 24px rgba(255,77,0,0.35)',
-        'red-sm': '0 2px 12px rgba(255,77,0,0.25)',
+        red: '0 4px 24px rgb(var(--site-accent) / 0.12)',
+        'red-sm': '0 2px 12px rgb(var(--site-accent) / 0.08)',
       },
 
       animation: {

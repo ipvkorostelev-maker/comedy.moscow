@@ -115,17 +115,17 @@ export default function ArtistTourClient({ artistName, tourLabel = 'стенда
       <style>{`
         .plaque-base {
           background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.5) 60%, transparent 100%);
-          border-bottom: 1px solid rgba(255,77,0,0.25);
-          border-left: 1px solid rgba(255,77,0,0.25);
-          border-right: 1px solid rgba(255,77,0,0.25);
+          border-bottom: 1px solid rgb(var(--site-accent) / 0.25);
+          border-left: 1px solid rgb(var(--site-accent) / 0.25);
+          border-right: 1px solid rgb(var(--site-accent) / 0.25);
           transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
         }
         .group:hover .plaque-base {
           transform: translateY(-4px);
           background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.65) 60%, transparent 100%);
-          border-bottom-color: rgba(255,77,0,0.55);
-          border-left-color: rgba(255,77,0,0.55);
-          border-right-color: rgba(255,77,0,0.55);
+          border-bottom-color: rgb(var(--site-accent) / 0.55);
+          border-left-color: rgb(var(--site-accent) / 0.55);
+          border-right-color: rgb(var(--site-accent) / 0.55);
         }
       `}</style>
 
@@ -154,7 +154,7 @@ export default function ArtistTourClient({ artistName, tourLabel = 'стенда
                   className="relative w-full overflow-hidden"
                   style={{
                     borderRadius: 40, aspectRatio: '3/4',
-                    boxShadow: '0 0 24px rgba(255,77,0,0.08), 0 0 0 1px rgba(255,77,0,0.10)',
+                    boxShadow: '0 0 24px rgb(var(--site-accent) / 0.08), 0 0 0 1px rgb(var(--site-accent) / 0.10)',
                     marginTop: 12,
                   }}
                 >
@@ -225,7 +225,7 @@ export default function ArtistTourClient({ artistName, tourLabel = 'стенда
                 bottom: '0',
                 width: 'calc(100% - 32px)',
                 borderRadius: '28px',
-                boxShadow: '0 0 48px rgba(255,77,0,0.12), 0 0 0 1px rgba(255,77,0,0.08)',
+                boxShadow: '0 0 48px rgb(var(--site-accent) / 0.12), 0 0 0 1px rgb(var(--site-accent) / 0.08)',
               }}
             />
 
@@ -234,7 +234,7 @@ export default function ArtistTourClient({ artistName, tourLabel = 'стенда
               <div
                 className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-40 pointer-events-none"
                 style={{
-                  background: 'radial-gradient(ellipse at center, rgba(255,77,0,0.18) 0%, rgba(255,77,0,0.08) 50%, transparent 70%)',
+                  background: 'radial-gradient(ellipse at center, rgb(var(--site-accent) / 0.18) 0%, rgb(var(--site-accent) / 0.08) 50%, transparent 70%)',
                   filter: 'blur(48px)',
                 }}
               />
@@ -320,7 +320,7 @@ export default function ArtistTourClient({ artistName, tourLabel = 'стенда
                     <Link
                       href={activeShow.href}
                       style={activeShow.isSoldOut ? { background: '#595959', color: '#fff', boxShadow: 'none' } : undefined}
-                      className="inline-block px-6 py-2.5 rounded-full text-[11px] font-bold tracking-widest uppercase bg-red text-white hover:brightness-110 shadow-red-sm transition-all duration-150"
+                      className="inline-block px-6 py-2.5 rounded-full text-[11px] font-bold tracking-widest uppercase bg-red text-bg hover:brightness-110 shadow-red-sm transition-all duration-150"
                     >
                       {activeShow.isSoldOut ? 'Билеты закончились' : 'Купить билет'}
                     </Link>
@@ -424,7 +424,7 @@ export default function ArtistTourClient({ artistName, tourLabel = 'стенда
                           href={show.href}
                           style={show.isSoldOut ? { background: '#595959', color: '#fff', boxShadow: 'none' } : undefined}
                           onClick={(e) => e.stopPropagation()}
-                          className="shrink-0 px-6 py-2.5 rounded-full text-[11px] font-bold tracking-widest uppercase transition-all duration-150 whitespace-nowrap text-white hover:brightness-110 shadow-red-sm bg-red"
+                          className="shrink-0 px-6 py-2.5 rounded-full text-[11px] font-bold tracking-widest uppercase transition-all duration-150 whitespace-nowrap text-bg hover:brightness-110 shadow-red-sm bg-red"
                         >
                           {show.isSoldOut ? 'Билеты закончились' : 'Купить билет'}
                         </Link>
@@ -467,7 +467,7 @@ export default function ArtistTourClient({ artistName, tourLabel = 'стенда
                             href={show.href}
                           style={show.isSoldOut ? { background: '#595959', color: '#fff', boxShadow: 'none' } : undefined}
                             onClick={(e) => e.stopPropagation()}
-                            className="block w-full py-3 rounded-full text-[11px] font-bold tracking-widest uppercase text-center transition-all duration-150 text-white hover:brightness-110 shadow-red-sm bg-red"
+                            className="block w-full py-3 rounded-full text-[11px] font-bold tracking-widest uppercase text-center transition-all duration-150 text-bg hover:brightness-110 shadow-red-sm bg-red"
                           >
                             {show.isSoldOut ? 'Билеты закончились' : 'Купить билет'}
                           </Link>

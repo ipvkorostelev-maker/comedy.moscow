@@ -2,11 +2,10 @@
 
 import { useEffect, useMemo, useState, useTransition } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import Image from 'next/image'
-import Link from 'next/link'
+import EventCard from '@/components/cards/EventCard'
 import type { Event } from '@/lib/types'
 import EventCalendar from '@/components/sections/EventCalendar'
-import { eventTimes, formatDateShort, formatPrice, minEventPrice, cn } from '@/lib/utils'
+import { formatDateShort, cn } from '@/lib/utils'
 
 function moscowDate() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
@@ -56,7 +55,7 @@ export default function HomeSchedule({ events, today }: { events: Event[]; today
   const quickChip = (active: boolean) => cn(chip(active), 'min-w-0 whitespace-nowrap px-0 text-[11px] sm:px-4 sm:text-sm')
   return (
     <section id="schedule" aria-label="Афиша концертов" className="scroll-mt-20">
-      <div className="rounded-2xl border border-white/10 bg-[#151515] p-4 sm:p-6">
+      <div className="rounded-2xl border border-white/10 bg-surface p-4 sm:p-6">
         <form onSubmit={e => { e.preventDefault(); navigate(selected, weekend ? 'weekend' : '') }} role="search" className="relative">
           <label htmlFor="concert-search" className="sr-only">Поиск по артисту, концерту или площадке</label>
           <svg aria-hidden="true" className="absolute left-4 top-4 text-muted" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 5 5"/></svg>
@@ -88,7 +87,7 @@ export default function HomeSchedule({ events, today }: { events: Event[]; today
         <div className="py-12 px-5 rounded-xl border border-white/10 text-center">
           <h3 className="text-xl font-semibold text-cream">Концертов не найдено</h3>
           <p className="mt-2 text-sm text-muted">Попробуйте другую дату или измените запрос.</p>
-          <button onClick={() => { setQuery(''); navigate('', '', '') }} className="mt-5 min-h-[44px] px-5 rounded-lg bg-red text-white font-semibold text-sm">Показать всю афишу</button>
+          <button onClick={() => { setQuery(''); navigate('', '', '') }} className="mt-5 min-h-[44px] px-5 rounded-lg bg-red text-bg font-semibold text-sm">Показать всю афишу</button>
           {dates.length > 0 && <div className="mt-6"><p className="mb-3 text-sm text-muted">Ближайшие даты с концертами</p><div className="flex flex-wrap justify-center gap-2">{dates.filter(d => d >= currentDay).slice(0, 3).map(d => <button key={d} className={chip(false)} onClick={() => { setQuery(''); navigate(d, '', '') }}>{formatDateShort(d)}</button>)}</div></div>}
         </div>
       )}
@@ -97,18 +96,5 @@ export default function HomeSchedule({ events, today }: { events: Event[]; today
 }
 
 export function HomeEventCard({ event, priority = false }: { event: Event; priority?: boolean }) {
-  const price = minEventPrice(event)
-  return (
-    <Link href={`/events/${event.slug}`} className="group flex gap-4 sm:flex-col sm:gap-0 rounded-xl border border-white/[0.12] p-3 transition-colors duration-200 hover:border-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red">
-      <div className="relative shrink-0 w-[112px] h-[92px] sm:w-full sm:h-auto sm:aspect-[3/2] overflow-hidden rounded-lg bg-surface">
-        {event.image && <Image src={event.image} alt={event.title} fill priority={priority} sizes="(max-width: 639px) 112px, (max-width: 1023px) 50vw, 25vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />}
-      </div>
-      <div className="min-w-0 flex flex-col sm:pt-4">
-        <p className="text-xs sm:text-sm text-cream/75 mb-1.5">{formatDateShort(event.date)} <span className="text-red">· {eventTimes(event).join(' / ')}</span></p>
-        <h3 className="text-sm sm:text-lg leading-snug font-semibold text-cream group-hover:text-red transition-colors">{event.title}</h3>
-        <p className="mt-1.5 text-xs sm:text-sm text-muted">{event.venueName || event.city}</p>
-        <div className="mt-2 sm:mt-3 flex flex-wrap justify-between items-center gap-2">{price > 0 && <span className="text-sm sm:text-base font-semibold text-cream">от {formatPrice(price, event.currency)}</span>}<span className="hidden sm:inline text-xs font-medium text-red">Выбрать билеты ↗</span></div>
-      </div>
-    </Link>
-  )
+  return <EventCard event={event} priority={priority} landscape />
 }

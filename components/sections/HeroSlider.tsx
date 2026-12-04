@@ -36,12 +36,12 @@ function SliderDots({
         >
           <span
             className="absolute inset-0 rounded-full"
-            style={{ background: i === current ? 'rgba(255,77,0,0.25)' : 'rgba(255,255,255,0.30)' }}
+            style={{ background: i === current ? 'rgb(var(--site-accent) / 0.25)' : 'rgba(255,255,255,0.30)' }}
           />
           {i === current && (
             <span
               className="absolute inset-y-0 left-0 rounded-full"
-              style={{ background: '#FF4D00', animation: `progress ${interval}ms linear forwards` }}
+              style={{ background: 'rgb(var(--site-accent))', animation: `progress ${interval}ms linear forwards` }}
             />
           )}
         </button>
@@ -152,7 +152,7 @@ export default function HeroSlider({ events, selectedDate }: HeroSliderProps) {
           <div className="flex flex-col gap-3">
             <Link
               href={`/events/${event.slug}`}
-              className="inline-flex items-center justify-center h-14 bg-red hover:bg-red-hover text-white text-base font-bold px-8 rounded-lg transition-colors duration-200"
+              className="inline-flex items-center justify-center h-14 bg-red hover:bg-red-hover text-bg text-base font-bold px-8 rounded-lg transition-colors duration-200"
               aria-label={`Купить билет на ${event.title}`}
             >
               Купить билет
@@ -245,7 +245,7 @@ export default function HeroSlider({ events, selectedDate }: HeroSliderProps) {
             <div className="flex flex-wrap gap-3">
               <Link
                 href={`/events/${event.slug}`}
-                className="inline-flex items-center justify-center min-h-[48px] bg-red hover:bg-red-hover text-white font-bold px-8 py-3.5 rounded-lg transition-colors duration-200"
+                className="inline-flex items-center justify-center min-h-[48px] bg-red hover:bg-red-hover text-bg font-bold px-8 py-3.5 rounded-lg transition-colors duration-200"
                 aria-label={`Купить билет на ${event.title}`}
               >
                 Купить билет

@@ -1,10 +1,8 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
-import Image from 'next/image'
-import Link from 'next/link'
+import EventCard from '@/components/cards/EventCard'
 import type { Event } from '@/lib/types'
-import { eventTimes, formatDateShort, formatPrice, minEventPrice } from '@/lib/utils'
 
 export default function BigConcertsSlider({ events }: { events: Event[] }) {
   const id = useId()
@@ -62,7 +60,7 @@ export default function BigConcertsSlider({ events }: { events: Event[] }) {
           {[-1, 1].map(direction => (
             <button key={direction} type="button" aria-label={direction < 0 ? 'Предыдущий концерт' : 'Следующий концерт'} aria-controls={`${id}-rail`}
               disabled={direction < 0 ? position.start : position.end} onClick={() => move(direction)}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-cream transition-colors hover:border-red hover:bg-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red disabled:cursor-default disabled:opacity-25 disabled:hover:border-white/20 disabled:hover:bg-transparent">
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-cream transition-colors hover:border-red hover:bg-red hover:text-bg disabled:hover:text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red disabled:cursor-default disabled:opacity-25 disabled:hover:border-white/20 disabled:hover:bg-transparent">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className={direction < 0 ? 'rotate-180' : ''}><path d="M4 12h15M13 5l7 7-7 7" /></svg>
             </button>
           ))}
@@ -79,23 +77,9 @@ export default function BigConcertsSlider({ events }: { events: Event[] }) {
         }}
         className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-3 pt-1 scrollbar-hide sm:gap-5 lg:gap-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red">
         {events.map((event, index) => {
-          const price = minEventPrice(event)
           return (
-            <li key={event.id} className="w-[88%] shrink-0 snap-start sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-48px)/3)]">
-              <Link href={`/events/${event.slug}`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface transition-colors hover:border-red/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red">
-                <div className="relative aspect-[3/2] overflow-hidden bg-white/[0.03]">
-                  {event.image && <Image src={event.image} alt={event.title} fill priority={index === 0} sizes="(max-width: 639px) 85vw, (max-width: 1023px) 45vw, 430px" className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]" />}
-                </div>
-                <div className="flex flex-1 flex-col p-4 sm:p-5">
-                  <p className="mb-3 text-xs font-medium text-red">{formatDateShort(event.date)} <span className="px-1 text-muted" aria-hidden="true">/</span> {eventTimes(event).join(' · ')}</p>
-                  <h3 className="mb-2 text-xl font-semibold leading-tight text-cream transition-colors group-hover:text-red sm:text-[22px]">{event.title}</h3>
-                  <p className="mb-5 text-sm leading-relaxed text-muted">{[event.venueName, event.city].filter(Boolean).join(' · ')}</p>
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-                    {price > 0 && <p className="text-base font-semibold text-cream">от {formatPrice(price, event.currency)}</p>}
-                    <span className="inline-flex min-h-[44px] items-center gap-3 rounded-lg bg-red px-4 text-sm font-semibold text-white transition-colors group-hover:bg-red-hover">Билеты <span aria-hidden="true">↗</span></span>
-                  </div>
-                </div>
-              </Link>
+            <li key={event.id} className="w-full shrink-0 snap-start sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-48px)/3)]">
+              <EventCard event={event} priority={index === 0} landscape featured />
               <span className="sr-only">Концерт {index + 1} из {events.length}</span>
             </li>
           )

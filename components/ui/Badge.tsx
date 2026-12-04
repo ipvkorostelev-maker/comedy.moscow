@@ -9,7 +9,7 @@ interface BadgeProps {
 }
 
 const variants: Record<BadgeVariant, string> = {
-  red: 'bg-red text-white',
+  red: 'bg-red text-bg',
   gold: 'bg-gold text-[#1A1208]',
   dark: 'bg-surface-2 text-muted border border-border',
   outline: 'border border-border text-muted',

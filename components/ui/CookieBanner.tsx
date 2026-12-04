@@ -30,7 +30,7 @@ export default function CookieBanner() {
             <button
               type="button"
               onClick={acceptAll}
-              className="min-h-[44px] rounded-lg bg-red px-4 py-1.5 text-[13px] font-bold text-white shadow-red transition-colors hover:bg-red-hover lg:min-h-[38px]"
+              className="min-h-[44px] rounded-lg bg-red px-4 py-1.5 text-[13px] font-bold text-bg shadow-red transition-colors hover:bg-red-hover lg:min-h-[38px]"
             >
               Принять все
             </button>

@@ -91,7 +91,7 @@ export default function CorporatePage() {
             >
               <a
                 href="tel:+79067314551"
-                className="inline-flex items-center gap-2 bg-red hover:bg-red-hover text-white font-bold px-6 py-3.5 lg:px-8 lg:py-4 rounded-xl transition-all shadow-red text-sm lg:text-lg"
+                className="inline-flex items-center gap-2 bg-red hover:bg-red-hover text-bg font-bold px-6 py-3.5 lg:px-8 lg:py-4 rounded-xl transition-all shadow-red text-sm lg:text-lg"
               >
                 Связаться
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

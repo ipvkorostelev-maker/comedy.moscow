@@ -63,7 +63,7 @@ export default function Nav({ cities }: NavProps) {
       <header
         className="sticky top-0 left-0 right-0 z-50 h-14 lg:h-[60px] flex items-center backdrop-blur-md transition-colors duration-300"
         style={{
-          background: scrolled ? 'rgba(10,10,10,0.97)' : 'rgba(10,10,10,0.9)',
+          background: scrolled ? 'rgb(var(--site-bg) / 0.97)' : 'rgb(var(--site-bg) / 0.9)',
           borderBottom: '1px solid rgba(255,255,255,0.08)',
         }}
       >
@@ -143,7 +143,7 @@ export default function Nav({ cities }: NavProps) {
           'fixed inset-0 z-40 xl:hidden transition-opacity duration-300',
           menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         )}
-        style={{ background: 'rgba(10,10,10,0.97)', backdropFilter: 'blur(20px)' }}
+        style={{ background: 'rgb(var(--site-bg) / 0.97)', backdropFilter: 'blur(20px)' }}
         aria-hidden={!menuOpen}
       >
         <nav className="flex flex-col items-center gap-2 overflow-y-auto pt-24 pb-16 px-4 h-full" aria-label="Мобильное меню">

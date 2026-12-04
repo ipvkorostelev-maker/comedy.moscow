@@ -392,7 +392,17 @@ export default async function EventPage({ params }: { params: { slug: string } }
         <div className="event-container">
           <nav className="event-breadcrumb" aria-label="Хлебные крошки"><Link href="/events">Афиша</Link><span>/</span><span>{event.title}</span></nav>
           <EventHero event={event} artists={artists} venue={venue} price={price} />
-          <nav className="event-section-nav" aria-label="Разделы концерта"><div><a href="#about">О концерте</a><a href="#venue">Место проведения</a><a href="#important">Важно знать</a></div><EventShare url={url} title={event.title} /></nav>
+          <div className="event-section-tools">
+            <nav className="event-section-nav" aria-label="Разделы концерта">
+              <p className="event-section-label">На этой странице</p>
+              <div className="event-section-links">
+                <a href="#about">О концерте</a>
+                <a href="#important">Важно знать</a>
+                <a href="#venue">Место проведения</a>
+              </div>
+            </nav>
+            <EventShare url={url} title={event.title} />
+          </div>
           <div className="event-body-grid">
             <article id="about">
               <p className="event-eyebrow event-muted">О программе</p>

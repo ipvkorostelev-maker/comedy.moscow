@@ -173,7 +173,7 @@ export default function CorporateSections() {
           <div className="mt-10 text-center">
             <a
               href="tel:+79067314551"
-              className="inline-flex items-center gap-2 bg-red hover:bg-red-hover text-white font-bold px-8 py-4 rounded-xl transition-all shadow-red text-base"
+              className="inline-flex items-center gap-2 bg-red hover:bg-red-hover text-bg font-bold px-8 py-4 rounded-xl transition-all shadow-red text-base"
             >
               Связаться
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -471,7 +471,7 @@ export default function CorporateSections() {
             </p>
             <a
               href="tel:+79067314551"
-              className="inline-flex items-center gap-3 bg-red hover:bg-red-hover text-white font-bold px-10 py-5 rounded-xl transition-all shadow-red text-lg"
+              className="inline-flex items-center gap-3 bg-red hover:bg-red-hover text-bg font-bold px-10 py-5 rounded-xl transition-all shadow-red text-lg"
             >
               Обсудить мероприятие
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

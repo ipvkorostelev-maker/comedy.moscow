@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Oswald, Inter } from 'next/font/google'
-import localFont from 'next/font/local'
+import { Inter } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import Nav from '@/components/layout/Nav'
@@ -18,24 +17,6 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
 }
-
-const oswald = Oswald({
-  subsets: ['cyrillic', 'latin'],
-  variable: '--font-oswald',
-  weight: ['500', '600', '700'],
-})
-
-const macherie = localFont({
-  src: '../public/fonts/macherie.woff2',
-  variable: '--font-macherie',
-  display: 'swap',
-})
-
-const raydis = localFont({
-  src: '../public/fonts/raydis.woff2',
-  variable: '--font-raydis',
-  display: 'swap',
-})
 
 const inter = Inter({
   subsets: ['cyrillic', 'latin'],
@@ -105,7 +86,7 @@ const orgSchema = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const cities = await getCities()
   return (
-    <html lang="ru" className={`${oswald.variable} ${inter.variable} ${macherie.variable} ${raydis.variable}`}>
+    <html lang="ru" className={inter.variable}>
       <head>
         <meta name="theme-color" content="#0c0c10" />
         <link rel="preconnect" href="https://s3.intickets.ru" />

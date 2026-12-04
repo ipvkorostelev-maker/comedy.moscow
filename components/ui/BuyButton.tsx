@@ -56,8 +56,8 @@ export default function BuyButton({
   const s = soldOut
     ? { backgroundColor: '#595959', color: '#ffffff', boxShadow: 'none' }
     : variant === 'event'
-    ? { backgroundColor: '#ffdf55', boxShadow: 'none' }
-    : { backgroundColor: 'rgb(253, 246, 2)', boxShadow: '0 6px 24px rgba(253,246,2,0.32)' }
+    ? { backgroundColor: 'rgb(var(--site-accent))', color: 'rgb(var(--site-bg))', boxShadow: 'none' }
+    : { backgroundColor: 'rgb(var(--site-accent))', color: 'rgb(var(--site-bg))', boxShadow: '0 6px 24px rgb(var(--site-accent) / 0.12)' }
 
   const arrow = (
     <svg
