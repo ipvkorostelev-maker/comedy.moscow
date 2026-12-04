@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useEffect, useMemo, useState } from 'react'
+import { Fragment, useRef, useEffect, useMemo, useState } from 'react'
 
 const DAY_SHORT = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб']
 const MONTH_NAMES = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь']
@@ -104,14 +104,19 @@ export default function EventCalendar({ eventDates, selected, onSelect }: Props)
       role="group"
       aria-label="Даты концертов"
     >
-      {days.map((day) => {
+      {days.map((day, index) => {
         const hasEvent = eventDates.has(day.date)
         const isToday = day.date === todayStr
         const isSelected = day.date === selected
+        const month = day.date.slice(0, 7)
+        const startsMonth = index > 0 && days[index - 1].date.slice(0, 7) !== month
 
         return (
+          <Fragment key={day.date}>
+            {startsMonth && <div data-month-start={month} className="calendar-month-divider flex shrink-0 snap-start items-center border-l border-white/20 pl-4 pr-3 mx-1" aria-hidden="true">
+              <span className="whitespace-nowrap text-sm font-bold text-white">{MONTH_NAMES[Number(day.date.slice(5, 7)) - 1]} {day.date.slice(0, 4)}</span>
+            </div>}
           <button
-            key={day.date}
             data-date={day.date}
             ref={isToday ? todayRef : undefined}
             aria-pressed={isSelected}
@@ -153,6 +158,7 @@ export default function EventCalendar({ eventDates, selected, onSelect }: Props)
               ].join(' ')}
             />
           </button>
+          </Fragment>
         )
       })}
     </div>

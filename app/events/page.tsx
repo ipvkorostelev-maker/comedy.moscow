@@ -34,7 +34,6 @@ export default async function EventsPage({ searchParams }: Props) {
   const filtered = dateFilter
     ? events.filter((e) => e.date === dateFilter)
     : events
-  const cities = [...new Set(events.map((e) => e.city))]
   const eventDates = new Set(events.map((e) => e.date))
 
   return (
@@ -72,12 +71,6 @@ export default async function EventsPage({ searchParams }: Props) {
           <h1 className="font-serif font-black text-4xl lg:text-5xl text-cream mb-3">События</h1>
           <div className="flex flex-wrap gap-2 items-center mb-5">
             <span className="text-muted text-sm">{events.length} мероприятий</span>
-            <span className="text-muted-2">·</span>
-            {cities.map((city) => (
-              <span key={city} className="text-xs text-muted bg-surface border border-border px-3 py-1 rounded-full">
-                {city}
-              </span>
-            ))}
           </div>
           <CalendarWrapper eventDates={eventDates} selected={dateFilter} />
         </div>
