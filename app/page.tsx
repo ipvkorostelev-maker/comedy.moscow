@@ -45,7 +45,7 @@ export default async function HomePage() {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
 
   return (
-    <>
+    <div data-page="home" className="contents">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-6 lg:px-12 pt-6 sm:pt-8 lg:pt-10">
         <BigConcertsSlider events={highlights} />
         <header className="mb-7 sm:mb-9">
@@ -73,6 +73,6 @@ export default async function HomePage() {
           <div><h2 className="text-lg font-semibold text-cream">Нужна помощь с билетом?</h2><p className="mt-3 text-sm leading-relaxed text-muted">По вопросам оплаты и возврата обратитесь к оператору, указанному в билете. Ссылки на службы возврата — внизу сайта.</p><a href="/contacts" className="inline-flex items-center min-h-[44px] text-sm text-red hover:underline">Контакты организаторов →</a></div>
         </div>
       </section>
-    </>
+    </div>
   )
 }

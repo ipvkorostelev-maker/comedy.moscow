@@ -48,7 +48,7 @@ export default async function CityPage({ params }: { params: { slug: string } })
 
   return (
     <>
-      <NavLabelSync label={`Стендап ${city.name}`} />
+      <NavLabelSync label={`Стендап ${city.name}`} href={`/city/${city.slug}`} />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <h1 className="font-serif font-black text-cream text-3xl lg:text-4xl mb-2">
           Стендап концерты — {city.name}

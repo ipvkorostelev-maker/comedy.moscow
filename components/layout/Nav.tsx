@@ -27,7 +27,7 @@ export default function Nav({ cities }: NavProps) {
   const [searchOpen, setSearchOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
-  const { label } = useNavLabel()
+  const { label, href: brandHref } = useNavLabel()
 
   useEffect(() => { setMenuOpen(false) }, [pathname])
 
@@ -44,7 +44,7 @@ export default function Nav({ cities }: NavProps) {
   }, [menuOpen])
 
   const isCityPage = pathname.startsWith('/city/')
-  const logoHref = isCityPage ? pathname : '/'
+  const logoHref = isCityPage ? pathname : brandHref ?? '/'
   const brandLabel =
     pathname.startsWith('/tour') || pathname.startsWith('/artist-tour')
       ? 'Стендап туры'
@@ -72,7 +72,7 @@ export default function Nav({ cities }: NavProps) {
           <Link
             href={logoHref}
             className="flex items-baseline gap-2 group flex-shrink-0 min-w-0"
-            aria-label="Главная"
+            aria-label={logoHref === '/' ? 'Главная' : `Афиша — ${brandLabel}`}
           >
             <span className="font-serif font-black text-cream text-sm lg:text-[15px] uppercase tracking-[0.04em] group-hover:text-red transition-colors whitespace-nowrap">
               {brandLabel}

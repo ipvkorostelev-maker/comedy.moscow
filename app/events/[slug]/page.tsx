@@ -7,7 +7,7 @@ import { notFound } from 'next/navigation'
 import sanitizeHtml from 'sanitize-html'
 import { NavLabelSync } from '@/components/ui/NavLabelProvider'
 import { getEventBySlugAny, isEventPast, getArtistsByIds, getVenueById, getSimilarEvents, getAllEvents, getArtistOtherEvents } from '@/lib/data'
-import { eventTimes, formatDateShort, formatDayOfWeek, formatPrice, minEventPrice, BASE } from '@/lib/utils'
+import { eventTimes, formatDateShort, formatDayOfWeek, formatPrice, minEventPrice, BASE, toSlug } from '@/lib/utils'
 import ReviewCard from '@/components/cards/ReviewCard'
 import EventRail from '@/components/sections/EventRail'
 import MetaPill from '@/components/ui/MetaPill'
@@ -213,7 +213,7 @@ export default async function EventPage({ params }: { params: { slug: string } }
     }
     return (
       <>
-        {navLabel && <NavLabelSync label={navLabel} />}
+        {navLabel && <NavLabelSync label={navLabel} href={`/city/${toSlug(event.city)}`} />}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pastJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLdPast) }} />
 
@@ -384,7 +384,7 @@ export default async function EventPage({ params }: { params: { slug: string } }
 
   return (
     <>
-      {navLabel && <NavLabelSync label={navLabel} />}
+      {navLabel && <NavLabelSync label={navLabel} href={`/city/${toSlug(event.city)}`} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
